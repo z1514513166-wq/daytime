@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Detail - ALIX STORE</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👜</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar__left">
+        <a href="https://facebook.com" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://instagram.com" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" data-i18n="aboutUs">About Us</a>
+        <a href="#" data-i18n="howToPreserve">How to Preserve Bags</a>
+      </div>
+      <div class="top-bar__right">
+        <span class="top-bar__phone"><i class="fa-solid fa-phone"></i> Hotline: 0793.881.656</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="index.html" class="header__logo">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='45' viewBox='0 0 200 45'%3E%3Ctext x='0' y='32' font-family='Georgia,serif' font-size='28' font-weight='bold' fill='white'%3EALIX%3C/text%3E%3Ctext x='78' y='32' font-family='Arial,sans-serif' font-size='13' fill='%23999'%3ESTORE%3C/text%3E%3C/svg%3E" alt="ALIX STORE" width="140" height="45">
+      </a>
+
+      <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+
+      <ul class="header__nav">
+        <li><a href="index.html" data-i18n="home">Home</a></li>
+        <li class="has-dropdown"><a href="products.html" data-i18n="available">AVAILABLE</a><ul class="dropdown"><li><a href="products.html?brand=LV">LV</a></li><li><a href="products.html?brand=DIOR">DIOR</a></li><li><a href="products.html?brand=HERMES">HERMES</a></li><li><a href="products.html?brand=CHANEL">CHANEL</a></li></ul></li>
+        <li class="has-dropdown"><a href="products.html?category=order" data-i18n="order">ORDER</a><ul class="dropdown"><li><a href="products.html?brand=CHANEL&category=order">CHANEL</a></li><li><a href="products.html?brand=DIOR&category=order">DIOR</a></li><li><a href="products.html?brand=HERMES&category=order">HERMES</a></li><li><a href="products.html?brand=LV&category=order">LV</a></li></ul></li>
+        <li><a href="products.html?category=sale" data-i18n="sale">SALE</a></li>
+      </ul>
+
+      <div class="header__actions">
+        <div class="lang-switcher">
+          <button class="lang-switcher__toggle" id="lang-toggle">
+            <span id="lang-current">🇺🇸 English</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="lang-switcher__dropdown" id="lang-dropdown"></div>
+        </div>
+        <button data-action="open-search" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button data-action="open-wishlist" aria-label="Wishlist" style="position:relative">
+          <i class="fa-regular fa-heart"></i>
+          <span class="cart-count wishlist-count" style="background:#666">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay"><button class="search-overlay__close"><i class="fa-solid fa-times"></i></button><div class="search-overlay__inner"><input type="text" placeholder="Search products..."><div class="search-overlay__results"></div></div></div>
+
+  <!-- Main -->
+  <main class="product-detail">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html" data-i18n="breadcrumbHome">Home</a><span>/</span><a href="products.html" data-i18n="breadcrumbProducts">Products</a><span>/</span><span id="breadcrumb-name">Product</span></div>
+
+      <div class="product-detail__grid" id="product-content">
+        <!-- Filled by JS -->
+      </div>
+
+      <section style="margin-top:80px">
+        <div class="section-title"><h2 data-i18n="relatedProducts">RELATED PRODUCTS</h2></div>
+        <div class="product-grid" id="related-products"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div><h3>ALIX STORE</h3><p>Premium authentic luxury handbags from LV, DIOR, HERMES, CHANEL.</p><div class="footer__social"><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-tiktok"></i></a><a href="#"><i class="fa-solid fa-envelope"></i></a></div></div>
+        <div><h3 data-i18n="policies">Policies</h3><ul><li><a href="#" data-i18n="howToBuy">How to Buy</a></li><li><a href="#" data-i18n="returnPolicy">Return Policy</a></li><li><a href="#" data-i18n="privacy">Privacy Policy</a></li><li><a href="#" data-i18n="shipping">Shipping Policy</a></li></ul></div>
+        <div><h3 data-i18n="support">Support</h3><ul><li><a href="#" data-i18n="aboutUs">About Us</a></li><li><a href="#">Contact</a></li><li><a href="#" data-i18n="howToPreserve">How to Preserve Bags</a></li></ul></div>
+        <div><h3 data-i18n="contact">Contact</h3><p>Hotline: 0793.881.656</p><p>Email: contact@alixstore.com</p></div>
+      </div>
+      <div class="footer__bottom"><p>&copy; 2024 ALIX STORE. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <!-- Wishlist Drawer -->
+  <div class="wishlist-overlay"></div>
+  <div class="wishlist-drawer"><div class="wishlist-drawer__header"><h3>Wishlist</h3><button class="wishlist-drawer__close"><i class="fa-solid fa-times"></i></button></div><div class="wishlist-drawer__items" style="flex:1;overflow-y:auto;"></div></div>
+
+  <!-- WhatsApp Float -->
+  <div class="whatsapp-float-container"></div>
+
+  <button class="back-to-top"><i class="fa-solid fa-chevron-up"></i></button>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await initLang();
+      await syncFromServer();
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = Number(urlParams.get('id'));
+      const product = getProductById(productId);
+
+      if (!product) {
+        document.getElementById('product-content').innerHTML = `<div class="empty-state"><i class="fa-solid fa-box-open"></i><h3>${__('productNotFound')}</h3><p><a href="products.html">${__('backToProducts')}</a></p></div>`;
+        return;
+      }
+
+      document.title = product.name + ' - ALIX STORE';
+      document.getElementById('breadcrumb-name').textContent = product.name;
+
+      const wishlist = getWishlist();
+      const liked = wishlist.includes(product.id);
+      const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0;
+      const allImages = product.images && product.images.length ? product.images : [product.image];
+      const mainImg = allImages[0];
+
+      // Build spec table rows from longDescription
+      const specRows = product.longDescription
+        ? product.longDescription.split('\n').filter(l => l.trim()).map(line => {
+            const idx = line.indexOf(':');
+            if (idx > -1) return `<tr><td>${line.slice(0, idx).trim()}</td><td>${line.slice(idx + 1).trim()}</td></tr>`;
+            return `<tr><td colspan="2">${line.trim()}</td></tr>`;
+          }).join('')
+        : '';
+
+      document.getElementById('product-content').innerHTML = `
+        <div class="product-detail__gallery">
+          <div class="main-img">
+            <img src="${mainImg}" alt="${product.name}" id="main-image" onerror="this.src='https://placehold.co/600x750/eee/999?text=ALIX'">
+          </div>
+          ${allImages.length > 1 ? `
+          <div class="thumbs">
+            ${allImages.map((img, i) => `<img src="${img}" alt="${product.name} view ${i+1}" class="${i === 0 ? 'active' : ''}" onerror="this.src='https://placehold.co/80x100/eee/999'" onclick="document.getElementById('main-image').src='${img}';document.querySelectorAll('.thumbs img').forEach(t=>t.classList.remove('active'));this.classList.add('active')">`).join('')}
+          </div>` : ''}
+        </div>
+        <div class="product-detail__info">
+          <div class="brand">${product.brand}</div>
+          <h1>${product.name}</h1>
+          <div style="margin:16px 0">
+            <span class="price-current">${formatPrice(product.price)}</span>
+            ${product.oldPrice ? `<span class="price-old">${formatPrice(product.oldPrice)}</span>` : ''}
+            ${discount > 0 ? `<span class="pd-badge">-${discount}%</span>` : ''}
+          </div>
+          <div class="pd-meta">
+            ${product.inStock ? `<span style="color:#2e7d32"><i class="fa-solid fa-check"></i> ${__('inStock')}</span>` : `<span style="color:var(--red)"><i class="fa-solid fa-times"></i> ${__('outOfStock')}</span>`}
+            <span>${__('sku')}: ALIX-${String(product.id).padStart(4,'0')}</span>
+          </div>
+          <div class="pd-short-desc">${product.description}</div>
+          ${specRows ? `
+          <div class="pd-specs">
+            <h3>${__('productDetails')}</h3>
+            <table class="pd-specs-table">${specRows}</table>
+          </div>` : ''}
+          <div class="product-detail__actions">
+            <button class="btn-wa-inquire" onclick="window.inquireWhatsApp('${product.name.replace(/'/g, "\\'")}', '${product.whatsapp || ''}')"><i class="fa-brands fa-whatsapp"></i> ${__('inquireWA')}</button>
+            <button class="btn-wishlist" onclick="window.toggleWishlistHandler(${product.id})"><i class="fa-${liked ? 'solid' : 'regular'} fa-heart"></i> ${liked ? __('saved') : __('addToWishlist')}</button>
+          </div>
+        </div>`;
+
+      // Full description section below the product grid
+      if (product.longDescription) {
+        const descSection = document.createElement('div');
+        descSection.className = 'pd-full-desc';
+        descSection.innerHTML = `
+          <div class="section-title"><h2>${__('productDescription')}</h2></div>
+          <div class="pd-full-desc__content">
+            <div class="pd-specs-table--full">
+              ${product.longDescription.split('\n').filter(l => l.trim()).map(line => {
+                const idx = line.indexOf(':');
+                if (idx > -1) return `<div class="pd-spec-row"><span class="pd-spec-label">${line.slice(0, idx).trim()}</span><span class="pd-spec-value">${line.slice(idx + 1).trim()}</span></div>`;
+                return `<p>${line.trim()}</p>`;
+              }).join('')}
+            </div>
+          </div>`;
+        document.getElementById('product-content').insertAdjacentElement('afterend', descSection);
+      }
+
+      const related = getProducts().filter(p => p.id !== product.id && p.brand === product.brand).slice(0, 4);
+      renderProductCards(related, '#related-products');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - ALIX Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <style>
+    .image-upload-area { border: 2px dashed #ddd; border-radius: 8px; padding: 20px; text-align: center; cursor: pointer; transition: border-color 0.2s; margin-bottom: 10px; }
+    .image-upload-area:hover { border-color: #999; }
+    .image-upload-area img { max-width: 150px; max-height: 150px; border-radius: 6px; margin-top: 10px; }
+    .image-upload-area small { display: block; color: #999; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__logo"><h2>ALIX</h2><span>Admin Panel</span></div>
+      <ul class="admin-sidebar__nav">
+        <li><a href="index.html"><i class="fa-solid fa-gauge"></i> <span class="ad-text" data-key="dashboard">Dashboard</span></a></li>
+        <li><a href="products.html" class="active"><i class="fa-solid fa-bag-shopping"></i> <span class="ad-text" data-key="products">Products</span></a></li>
+        <li><a href="categories.html"><i class="fa-solid fa-folder"></i> <span class="ad-text" data-key="categories">Categories</span></a></li>
+        <li style="margin-top:20px"><a href="../index.html" target="_blank"><i class="fa-solid fa-store"></i> <span class="ad-text" data-key="viewStore">View Store</span></a></li>
+        <li><a href="#" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> <span class="ad-text" data-key="logout">Logout</span></a></li>
+      </ul>
+      <div class="admin-sidebar__footer">
+        <div style="display:flex;gap:4px;margin-bottom:8px">
+          <button data-admin-lang="en" class="btn btn-sm btn-outline" style="color:#ccc;border-color:#555;font-size:11px">EN</button>
+          <button data-admin-lang="zh" class="btn btn-sm btn-outline" style="color:#ccc;border-color:#555;font-size:11px">中文</button>
+          <button data-admin-lang="vi" class="btn btn-sm btn-outline" style="color:#ccc;border-color:#555;font-size:11px">VI</button>
+        </div>
+        <span>&copy; 2024 ALIX STORE</span>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-header"><h1>Products</h1><button class="btn btn-primary" onclick="openProductModal()"><i class="fa-solid fa-plus"></i> Add Product</button></div>
+
+      <div style="margin-bottom:20px;display:flex;gap:10px">
+        <button class="btn btn-outline btn-sm active" onclick="filterProducts('ALL',this)">ALL</button>
+        <button class="btn btn-outline btn-sm" onclick="filterProducts('LV',this)">LV</button>
+        <button class="btn btn-outline btn-sm" onclick="filterProducts('DIOR',this)">DIOR</button>
+        <button class="btn btn-outline btn-sm" onclick="filterProducts('HERMES',this)">HERMES</button>
+        <button class="btn btn-outline btn-sm" onclick="filterProducts('CHANEL',this)">CHANEL</button>
+      </div>
+
+      <div class="admin-card">
+        <table class="admin-table" id="product-table">
+          <thead><tr><th>Image</th><th>Name</th><th>Brand</th><th>Price</th><th>Category</th><th>WhatsApp</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Product Modal -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal"><button class="modal__close" onclick="closeProductModal()"><i class="fa-solid fa-times"></i></button><h3 id="modal-title">Add Product</h3>
+      <form id="product-form" onsubmit="saveProduct(event)">
+        <div class="form-row">
+          <div class="form-group"><label>Product Name *</label><input type="text" name="name" required placeholder="e.g. HERMES BIRKIN 25 - NOIR"></div>
+          <div class="form-group"><label>Brand *</label><select name="brand" required><option value="LV">LV</option><option value="DIOR">DIOR</option><option value="HERMES">HERMES</option><option value="CHANEL">CHANEL</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Price (VND) *</label><input type="number" name="price" required placeholder="285000000" min="0" step="1000000"></div>
+          <div class="form-group"><label>Old Price (VND)</label><input type="number" name="oldPrice" placeholder="320000000" min="0" step="1000000"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Category *</label><select name="category" required id="category-select"></select></div>
+          <div class="form-group"><label>Custom WhatsApp Number</label><input type="text" name="whatsapp" placeholder="Leave empty to use default"><small style="color:#888">Per-product WhatsApp number (country code, no +). Overrides global setting.</small></div>
+        </div>
+        <div class="form-group"><label>Product Images</label>
+          <div id="image-slots">
+            <div class="image-slot" style="display:flex;gap:12px;align-items:start;margin-bottom:12px;padding:10px;background:#fafafa;border-radius:8px"><div style="flex-shrink:0"><div class="image-upload-area" style="width:130px;height:130px;display:flex;align-items:center;justify-content:center;border:2px dashed #ddd;border-radius:8px;cursor:pointer;overflow:hidden" onclick="this.querySelector('input[type=file]').click()"><img class="img-preview" src="" style="max-width:100%;max-height:100%;display:none;object-fit:contain"><span class="img-placeholder" style="color:#999;font-size:12px"><i class="fa-solid fa-cloud-arrow-up"></i><br>Image 1</span><input type="file" accept="image/*" style="display:none" onchange="handleMultiImageUpload(this, 0)"></div></div><div style="flex:1"><input type="text" name="image1" placeholder="Image 1 URL" style="width:100%;box-sizing:border-box;margin-bottom:4px" required oninput="updateImagePreview(0, this.value)"><small style="color:#888">Main image (required)</small></div></div>
+            <div class="image-slot" style="display:flex;gap:12px;align-items:start;margin-bottom:12px;padding:10px;background:#fafafa;border-radius:8px"><div style="flex-shrink:0"><div class="image-upload-area" style="width:130px;height:130px;display:flex;align-items:center;justify-content:center;border:2px dashed #ddd;border-radius:8px;cursor:pointer;overflow:hidden" onclick="this.querySelector('input[type=file]').click()"><img class="img-preview" src="" style="max-width:100%;max-height:100%;display:none;object-fit:contain"><span class="img-placeholder" style="color:#999;font-size:12px"><i class="fa-solid fa-cloud-arrow-up"></i><br>Image 2</span><input type="file" accept="image/*" style="display:none" onchange="handleMultiImageUpload(this, 1)"></div></div><div style="flex:1"><input type="text" name="image2" placeholder="Image 2 URL" style="width:100%;box-sizing:border-box;margin-bottom:4px" oninput="updateImagePreview(1, this.value)"><small style="color:#888">Optional</small></div></div>
+            <div class="image-slot" style="display:flex;gap:12px;align-items:start;margin-bottom:12px;padding:10px;background:#fafafa;border-radius:8px"><div style="flex-shrink:0"><div class="image-upload-area" style="width:130px;height:130px;display:flex;align-items:center;justify-content:center;border:2px dashed #ddd;border-radius:8px;cursor:pointer;overflow:hidden" onclick="this.querySelector('input[type=file]').click()"><img class="img-preview" src="" style="max-width:100%;max-height:100%;display:none;object-fit:contain"><span class="img-placeholder" style="color:#999;font-size:12px"><i class="fa-solid fa-cloud-arrow-up"></i><br>Image 3</span><input type="file" accept="image/*" style="display:none" onchange="handleMultiImageUpload(this, 2)"></div></div><div style="flex:1"><input type="text" name="image3" placeholder="Image 3 URL" style="width:100%;box-sizing:border-box;margin-bottom:4px" oninput="updateImagePreview(2, this.value)"><small style="color:#888">Optional</small></div></div>
+            <div class="image-slot" style="display:flex;gap:12px;align-items:start;margin-bottom:12px;padding:10px;background:#fafafa;border-radius:8px"><div style="flex-shrink:0"><div class="image-upload-area" style="width:130px;height:130px;display:flex;align-items:center;justify-content:center;border:2px dashed #ddd;border-radius:8px;cursor:pointer;overflow:hidden" onclick="this.querySelector('input[type=file]').click()"><img class="img-preview" src="" style="max-width:100%;max-height:100%;display:none;object-fit:contain"><span class="img-placeholder" style="color:#999;font-size:12px"><i class="fa-solid fa-cloud-arrow-up"></i><br>Image 4</span><input type="file" accept="image/*" style="display:none" onchange="handleMultiImageUpload(this, 3)"></div></div><div style="flex:1"><input type="text" name="image4" placeholder="Image 4 URL" style="width:100%;box-sizing:border-box;margin-bottom:4px" oninput="updateImagePreview(3, this.value)"><small style="color:#888">Optional</small></div></div>
+            <div class="image-slot" style="display:flex;gap:12px;align-items:start;margin-bottom:12px;padding:10px;background:#fafafa;border-radius:8px"><div style="flex-shrink:0"><div class="image-upload-area" style="width:130px;height:130px;display:flex;align-items:center;justify-content:center;border:2px dashed #ddd;border-radius:8px;cursor:pointer;overflow:hidden" onclick="this.querySelector('input[type=file]').click()"><img class="img-preview" src="" style="max-width:100%;max-height:100%;display:none;object-fit:contain"><span class="img-placeholder" style="color:#999;font-size:12px"><i class="fa-solid fa-cloud-arrow-up"></i><br>Image 5</span><input type="file" accept="image/*" style="display:none" onchange="handleMultiImageUpload(this, 4)"></div></div><div style="flex:1"><input type="text" name="image5" placeholder="Image 5 URL" style="width:100%;box-sizing:border-box;margin-bottom:4px" oninput="updateImagePreview(4, this.value)"><small style="color:#888">Optional</small></div></div>
+            <div class="image-slot" style="display:flex;gap:12px;align-items:start;margin-bottom:12px;padding:10px;background:#fafafa;border-radius:8px"><div style="flex-shrink:0"><div class="image-upload-area" style="width:130px;height:130px;display:flex;align-items:center;justify-content:center;border:2px dashed #ddd;border-radius:8px;cursor:pointer;overflow:hidden" onclick="this.querySelector('input[type=file]').click()"><img class="img-preview" src="" style="max-width:100%;max-height:100%;display:none;object-fit:contain"><span class="img-placeholder" style="color:#999;font-size:12px"><i class="fa-solid fa-cloud-arrow-up"></i><br>Image 6</span><input type="file" accept="image/*" style="display:none" onchange="handleMultiImageUpload(this, 5)"></div></div><div style="flex:1"><input type="text" name="image6" placeholder="Image 6 URL" style="width:100%;box-sizing:border-box;margin-bottom:4px" oninput="updateImagePreview(5, this.value)"><small style="color:#888">Optional</small></div></div>
+            <div class="image-slot" style="display:flex;gap:12px;align-items:start;margin-bottom:12px;padding:10px;background:#fafafa;border-radius:8px"><div style="flex-shrink:0"><div class="image-upload-area" style="width:130px;height:130px;display:flex;align-items:center;justify-content:center;border:2px dashed #ddd;border-radius:8px;cursor:pointer;overflow:hidden" onclick="this.querySelector('input[type=file]').click()"><img class="img-preview" src="" style="max-width:100%;max-height:100%;display:none;object-fit:contain"><span class="img-placeholder" style="color:#999;font-size:12px"><i class="fa-solid fa-cloud-arrow-up"></i><br>Image 7</span><input type="file" accept="image/*" style="display:none" onchange="handleMultiImageUpload(this, 6)"></div></div><div style="flex:1"><input type="text" name="image7" placeholder="Image 7 URL" style="width:100%;box-sizing:border-box;margin-bottom:4px" oninput="updateImagePreview(6, this.value)"><small style="color:#888">Optional</small></div></div>
+            <div class="image-slot" style="display:flex;gap:12px;align-items:start;margin-bottom:12px;padding:10px;background:#fafafa;border-radius:8px"><div style="flex-shrink:0"><div class="image-upload-area" style="width:130px;height:130px;display:flex;align-items:center;justify-content:center;border:2px dashed #ddd;border-radius:8px;cursor:pointer;overflow:hidden" onclick="this.querySelector('input[type=file]').click()"><img class="img-preview" src="" style="max-width:100%;max-height:100%;display:none;object-fit:contain"><span class="img-placeholder" style="color:#999;font-size:12px"><i class="fa-solid fa-cloud-arrow-up"></i><br>Image 8</span><input type="file" accept="image/*" style="display:none" onchange="handleMultiImageUpload(this, 7)"></div></div><div style="flex:1"><input type="text" name="image8" placeholder="Image 8 URL" style="width:100%;box-sizing:border-box;margin-bottom:4px" oninput="updateImagePreview(7, this.value)"><small style="color:#888">Optional</small></div></div>
+            <div class="image-slot" style="display:flex;gap:12px;align-items:start;margin-bottom:12px;padding:10px;background:#fafafa;border-radius:8px"><div style="flex-shrink:0"><div class="image-upload-area" style="width:130px;height:130px;display:flex;align-items:center;justify-content:center;border:2px dashed #ddd;border-radius:8px;cursor:pointer;overflow:hidden" onclick="this.querySelector('input[type=file]').click()"><img class="img-preview" src="" style="max-width:100%;max-height:100%;display:none;object-fit:contain"><span class="img-placeholder" style="color:#999;font-size:12px"><i class="fa-solid fa-cloud-arrow-up"></i><br>Image 9</span><input type="file" accept="image/*" style="display:none" onchange="handleMultiImageUpload(this, 8)"></div></div><div style="flex:1"><input type="text" name="image9" placeholder="Image 9 URL" style="width:100%;box-sizing:border-box;margin-bottom:4px" oninput="updateImagePreview(8, this.value)"><small style="color:#888">Optional</small></div></div>
+            <div class="image-slot" style="display:flex;gap:12px;align-items:start;margin-bottom:12px;padding:10px;background:#fafafa;border-radius:8px"><div style="flex-shrink:0"><div class="image-upload-area" style="width:130px;height:130px;display:flex;align-items:center;justify-content:center;border:2px dashed #ddd;border-radius:8px;cursor:pointer;overflow:hidden" onclick="this.querySelector('input[type=file]').click()"><img class="img-preview" src="" style="max-width:100%;max-height:100%;display:none;object-fit:contain"><span class="img-placeholder" style="color:#999;font-size:12px"><i class="fa-solid fa-cloud-arrow-up"></i><br>Image 10</span><input type="file" accept="image/*" style="display:none" onchange="handleMultiImageUpload(this, 9)"></div></div><div style="flex:1"><input type="text" name="image10" placeholder="Image 10 URL" style="width:100%;box-sizing:border-box;margin-bottom:4px" oninput="updateImagePreview(9, this.value)"><small style="color:#888">Optional</small></div></div>
+          </div>
+        </div>
+        <div class="form-group"><label>Short Description</label><textarea name="description" placeholder="Brief product description..."></textarea></div>
+        <div class="form-group"><label>Long Description</label><textarea name="longDescription" placeholder="Detailed product info — Material, Color, Size, Origin, Condition, Includes..." style="min-height:140px"></textarea><small style="color:#888">Each line becomes a spec row. Format: Label: Value</small></div>
+        <div style="display:flex;gap:24px;margin-top:12px">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" name="featured" checked> Featured</label>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" name="inStock" checked> In Stock</label>
+        </div>
+        <div style="margin-top:20px;display:flex;gap:12px;justify-content:flex-end">
+          <button type="button" class="btn btn-outline" onclick="closeProductModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    function filterProducts(brand, btn) {
+      document.querySelectorAll('.admin-header + div button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); renderProductTable(brand);
+    }
+    function populateCategorySelect() {
+      const sel = document.getElementById('category-select'); if (!sel) return;
+      sel.innerHTML = ['available','order','sale'].map(id => `<option value="${id}">${id.toUpperCase()}</option>`).join('');
+    }
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (!checkAuth()) return;
+      await syncFromServer();
+      initAdminLang();
+      populateCategorySelect();
+      renderProductTable();
+    });
+  </script>
+</body>
+</html>

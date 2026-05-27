@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - ALIX Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__logo"><h2>ALIX</h2><span>Admin Panel</span></div>
+      <ul class="admin-sidebar__nav">
+        <li><a href="index.html" class="active"><i class="fa-solid fa-gauge"></i> <span class="ad-text" data-key="dashboard">Dashboard</span></a></li>
+        <li><a href="products.html"><i class="fa-solid fa-bag-shopping"></i> <span class="ad-text" data-key="products">Products</span></a></li>
+        <li><a href="categories.html"><i class="fa-solid fa-folder"></i> <span class="ad-text" data-key="categories">Categories</span></a></li>
+        <li style="margin-top:20px"><a href="../index.html" target="_blank"><i class="fa-solid fa-store"></i> <span class="ad-text" data-key="viewStore">View Store</span></a></li>
+        <li><a href="#" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> <span class="ad-text" data-key="logout">Logout</span></a></li>
+      </ul>
+      <div class="admin-sidebar__footer">
+        <div style="display:flex;gap:4px;margin-bottom:8px">
+          <button data-admin-lang="en" class="btn btn-sm btn-outline" style="color:#ccc;border-color:#555;font-size:11px">EN</button>
+          <button data-admin-lang="zh" class="btn btn-sm btn-outline" style="color:#ccc;border-color:#555;font-size:11px">中文</button>
+          <button data-admin-lang="vi" class="btn btn-sm btn-outline" style="color:#ccc;border-color:#555;font-size:11px">VI</button>
+        </div>
+        <span>&copy; 2024 ALIX STORE</span>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-header"><h1>Dashboard</h1><a href="products.html" class="btn btn-primary"><i class="fa-solid fa-plus"></i> <span class="ad-text" data-key="addProduct">Add Product</span></a></div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-card__icon stat-card__icon--products"><i class="fa-solid fa-box"></i></div><div class="stat-card__info"><h3 id="stat-products">0</h3><p>Total Products</p></div></div>
+        <div class="stat-card"><div class="stat-card__icon stat-card__icon--orders"><i class="fa-solid fa-gem"></i></div><div class="stat-card__info"><h3 id="stat-hermes">0</h3><p>HERMES</p></div></div>
+        <div class="stat-card"><div class="stat-card__icon stat-card__icon--revenue"><i class="fa-solid fa-star"></i></div><div class="stat-card__info"><h3 id="stat-chanel">0</h3><p>CHANEL</p></div></div>
+        <div class="stat-card"><div class="stat-card__icon stat-card__icon--pending"><i class="fa-solid fa-heart"></i></div><div class="stat-card__info"><h3 id="stat-dior">0</h3><p>DIOR</p></div></div>
+      </div>
+      <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+        <div class="stat-card"><div class="stat-card__icon stat-card__icon--products"><i class="fa-solid fa-bag-shopping"></i></div><div class="stat-card__info"><h3 id="stat-lv">0</h3><p>LV</p></div></div>
+        <div class="stat-card"><div class="stat-card__icon stat-card__icon--revenue"><i class="fa-solid fa-image"></i></div><div class="stat-card__info"><h3 id="stat-banners">0</h3><p>Banners</p></div></div>
+        <div class="stat-card"><div class="stat-card__icon stat-card__icon--orders"><i class="fa-solid fa-star"></i></div><div class="stat-card__info"><h3 id="stat-reviews">0</h3><p>Reviews</p></div></div>
+        <div class="stat-card"><div class="stat-card__icon stat-card__icon--pending"><i class="fa-solid fa-folder"></i></div><div class="stat-card__info"><h3 id="stat-categories">0</h3><p>Categories</p></div></div>
+      </div>
+
+      <!-- WhatsApp Settings -->
+      <div class="admin-card" style="margin-bottom:30px">
+        <div class="admin-card__header"><h3><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> WhatsApp Settings</h3></div>
+        <div style="padding:24px">
+          <p style="color:var(--admin-text-light);margin-bottom:16px">Set the WhatsApp number for all inquiry links. Enter with country code (no + or spaces).</p>
+          <div style="display:flex;gap:12px;align-items:flex-end">
+            <div class="form-group" style="flex:1;margin-bottom:0"><label>WhatsApp Number</label><input type="text" id="whatsapp-number" placeholder="84123456789" style="font-size:18px;font-weight:600"></div>
+            <button class="btn btn-primary" onclick="saveWhatsAppSetting()" style="height:44px"><i class="fa-solid fa-save"></i> Save</button>
+          </div>
+          <p style="margin-top:8px;font-size:12px;color:var(--admin-text-light)">Current: <span id="current-wa-link" style="color:var(--admin-info)"></span></p>
+        </div>
+      </div>
+
+      <!-- Banners -->
+      <div class="admin-card" style="margin-bottom:30px">
+        <div class="admin-card__header"><h3><i class="fa-solid fa-images"></i> Homepage Banners</h3><button class="btn btn-primary btn-sm" onclick="openBannerModal()"><i class="fa-solid fa-plus"></i> Add Banner</button></div>
+        <table class="admin-table" id="banner-table"><thead><tr><th>Image</th><th>Title</th><th>Link</th><th>Actions</th></tr></thead><tbody></tbody></table>
+      </div>
+
+      <!-- Reviews -->
+      <div class="admin-card" style="margin-bottom:30px">
+        <div class="admin-card__header"><h3><i class="fa-solid fa-star" style="color:#f5a623"></i> Customer Reviews</h3><button class="btn btn-primary btn-sm" onclick="openReviewModal()"><i class="fa-solid fa-plus"></i> Add Review</button></div>
+        <table class="admin-table" id="review-table"><thead><tr><th>Image</th><th>Caption</th><th>Date</th><th>Actions</th></tr></thead><tbody></tbody></table>
+      </div>
+
+      <!-- Quick Links -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+        <a href="products.html" style="background:linear-gradient(135deg,#1a1a2e,#16213e);color:#fff;padding:24px;border-radius:12px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600"><i class="fa-solid fa-bag-shopping" style="font-size:28px;opacity:0.6"></i> Manage Products</a>
+        <a href="categories.html" style="background:linear-gradient(135deg,#0d1b2a,#1b2838);color:#fff;padding:24px;border-radius:12px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600"><i class="fa-solid fa-folder" style="font-size:28px;opacity:0.6"></i> Manage Categories</a>
+      </div>
+    </main>
+  </div>
+
+  <!-- Banner Modal -->
+  <div class="modal-overlay" id="banner-modal">
+    <div class="modal"><button class="modal__close" onclick="closeBannerModal()"><i class="fa-solid fa-times"></i></button><h3 id="banner-modal-title">Add Banner</h3>
+      <form id="banner-form" onsubmit="saveBanner(event)">
+        <div class="form-group"><label>Image (URL)</label><input type="url" name="image" required placeholder="https://..."><small style="color:#888">Or upload a file:</small><input type="file" accept="image/*" onchange="handleBannerImageUpload(this)" style="margin-top:6px"></div>
+        <div id="banner-image-preview-wrap" style="margin-bottom:12px"><img id="banner-image-preview" src="" style="max-width:200px;max-height:100px;display:none;border-radius:6px"></div>
+        <div class="form-group"><label>Title</label><input type="text" name="title" placeholder="Collection name"></div>
+        <div class="form-group"><label>Link (optional)</label><input type="text" name="link" placeholder="products.html?brand=CHANEL"></div>
+        <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:20px"><button type="button" class="btn btn-outline" onclick="closeBannerModal()">Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Review Modal -->
+  <div class="modal-overlay" id="review-modal">
+    <div class="modal"><button class="modal__close" onclick="closeReviewModal()"><i class="fa-solid fa-times"></i></button><h3 id="review-modal-title">Add Review</h3>
+      <form id="review-form" onsubmit="saveReview(event)">
+        <div class="form-group"><label>Screenshot (WhatsApp Chat) *</label>
+          <div class="image-upload-area" onclick="this.querySelector('input[type=file]').click()" style="border:2px dashed #ddd;border-radius:8px;padding:20px;text-align:center;cursor:pointer;margin-bottom:8px">
+            <i class="fa-solid fa-cloud-arrow-up" style="font-size:24px;color:#999"></i>
+            <small style="display:block;color:#999;margin-top:4px">Click to upload screenshot (max 2MB)</small>
+            <input type="file" accept="image/*" style="display:none" onchange="handleReviewImageUpload(this)">
+            <img id="review-image-preview" src="" style="max-width:200px;max-height:200px;display:none;margin:10px auto 0;border-radius:6px">
+          </div>
+          <input type="text" name="image" required placeholder="Or paste image URL here" oninput="document.getElementById('review-image-preview').src=this.value;document.getElementById('review-image-preview').style.display=this.value?'block':'none'">
+        </div>
+        <div class="form-group"><label>Caption</label><input type="text" name="caption" placeholder="e.g. Hermes Birkin inquiry"></div>
+        <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:20px"><button type="button" class="btn btn-outline" onclick="closeReviewModal()">Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (!checkAuth()) return;
+      await syncFromServer();
+      initAdminLang();
+      renderDashboard();
+      renderBannerTable();
+      renderReviewTable();
+      // WA link preview
+      document.getElementById('whatsapp-number').addEventListener('input', function() {
+        const v = this.value.replace(/[^0-9]/g, ''); const el = document.getElementById('current-wa-link');
+        if (el && v) el.textContent = 'https://wa.me/' + v + '?text=...';
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories - ALIX Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__logo"><h2>ALIX</h2><span>Admin Panel</span></div>
+      <ul class="admin-sidebar__nav">
+        <li><a href="index.html"><i class="fa-solid fa-gauge"></i> <span class="ad-text" data-key="dashboard">Dashboard</span></a></li>
+        <li><a href="products.html"><i class="fa-solid fa-bag-shopping"></i> <span class="ad-text" data-key="products">Products</span></a></li>
+        <li><a href="categories.html" class="active"><i class="fa-solid fa-folder"></i> <span class="ad-text" data-key="categories">Categories</span></a></li>
+        <li style="margin-top:20px"><a href="../index.html" target="_blank"><i class="fa-solid fa-store"></i> <span class="ad-text" data-key="viewStore">View Store</span></a></li>
+        <li><a href="#" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> <span class="ad-text" data-key="logout">Logout</span></a></li>
+      </ul>
+      <div class="admin-sidebar__footer">
+        <div style="display:flex;gap:4px;margin-bottom:8px">
+          <button data-admin-lang="en" class="btn btn-sm btn-outline" style="color:#ccc;border-color:#555;font-size:11px">EN</button>
+          <button data-admin-lang="zh" class="btn btn-sm btn-outline" style="color:#ccc;border-color:#555;font-size:11px">中文</button>
+          <button data-admin-lang="vi" class="btn btn-sm btn-outline" style="color:#ccc;border-color:#555;font-size:11px">VI</button>
+        </div>
+        <span>&copy; 2024 ALIX STORE</span>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-header"><h1>Categories</h1><button class="btn btn-primary" onclick="openCategoryModal()"><i class="fa-solid fa-plus"></i> Add Category</button></div>
+
+      <p style="color:var(--admin-text-light);margin-bottom:20px">Manage brand categories displayed on the homepage. Each category shows as a card linking to filtered products.</p>
+
+      <div class="admin-card">
+        <table class="admin-table" id="category-table">
+          <thead><tr><th>Image</th><th>ID</th><th>Name</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Category Modal -->
+  <div class="modal-overlay" id="category-modal">
+    <div class="modal"><button class="modal__close" onclick="closeCategoryModal()"><i class="fa-solid fa-times"></i></button><h3 id="category-modal-title">Add Category</h3>
+      <form id="category-form" onsubmit="saveCategory(event)">
+        <div class="form-group"><label>Category ID *</label><input type="text" name="id" required placeholder="e.g. hermes, chanel, dior, lv"><small style="color:#888">Unique identifier, no spaces. Used in URLs.</small></div>
+        <div class="form-group"><label>Category Name *</label><input type="text" name="name" required placeholder="e.g. HERMES, CHANEL"><small style="color:#888">Display name shown on the website.</small></div>
+        <div class="form-group"><label>Category Image *</label>
+          <div class="image-upload-area" onclick="this.querySelector('input[type=file]').click()" style="border:2px dashed #ddd;border-radius:8px;padding:20px;text-align:center;cursor:pointer;margin-bottom:8px">
+            <i class="fa-solid fa-cloud-arrow-up" style="font-size:24px;color:#999"></i>
+            <small style="display:block;color:#999;margin-top:4px">Click to upload image (max 2MB)</small>
+            <input type="file" accept="image/*" style="display:none" onchange="handleCategoryImageUpload(this)">
+            <img id="category-image-preview" src="" style="max-width:200px;max-height:150px;display:none;margin:10px auto 0;border-radius:6px">
+          </div>
+          <input type="text" name="image" required placeholder="Or paste image URL here" oninput="document.getElementById('category-image-preview').src=this.value;document.getElementById('category-image-preview').style.display=this.value?'block':'none'">
+        </div>
+        <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:20px"><button type="button" class="btn btn-outline" onclick="closeCategoryModal()">Cancel</button><button type="submit" class="btn btn-primary">Save Category</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (!checkAuth()) return;
+      await syncFromServer();
+      initAdminLang();
+      renderCategoryTable();
+    });
+  </script>
+</body>
+</html>
