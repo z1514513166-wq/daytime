@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ALIX STORE - Premium Luxury Handbags</title>
+  <title>DayTime - Premium Luxury Fashion</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👜</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,33 +32,27 @@
   <!-- Header -->
   <header class="header">
     <div class="header__inner">
-      <a href="index.html" class="header__logo">
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='45' viewBox='0 0 200 45'%3E%3Ctext x='0' y='32' font-family='Georgia,serif' font-size='28' font-weight='bold' fill='white'%3EALIX%3C/text%3E%3Ctext x='78' y='32' font-family='Arial,sans-serif' font-size='13' fill='%23999'%3ESTORE%3C/text%3E%3C/svg%3E" alt="ALIX STORE" width="140" height="45">
-      </a>
-
       <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
 
+      <a href="index.html" class="header__logo">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='45' viewBox='0 0 220 45'%3E%3Ctext x='0' y='32' font-family='Georgia,serif' font-size='28' font-weight='bold' fill='white'%3EDayTime%3C/text%3E%3C/svg%3E" alt="DayTime" width="160" height="45">
+      </a>
+
       <ul class="header__nav">
-        <li><a href="index.html" data-i18n="home">Home</a></li>
+        <li><a href="index.html">Home</a></li>
         <li class="has-dropdown">
-          <a href="products.html" data-i18n="available">AVAILABLE</a>
-          <ul class="dropdown">
-            <li><a href="products.html?brand=LV">LV</a></li>
-            <li><a href="products.html?brand=DIOR">DIOR</a></li>
-            <li><a href="products.html?brand=HERMES">HERMES</a></li>
-            <li><a href="products.html?brand=CHANEL">CHANEL</a></li>
-          </ul>
+          <a href="products.html?category=order">Bags</a>
+          <ul class="dropdown" id="nav-bags-dropdown"></ul>
         </li>
         <li class="has-dropdown">
-          <a href="products.html?category=order" data-i18n="order">ORDER</a>
-          <ul class="dropdown">
-            <li><a href="products.html?brand=CHANEL&category=order">CHANEL</a></li>
-            <li><a href="products.html?brand=DIOR&category=order">DIOR</a></li>
-            <li><a href="products.html?brand=HERMES&category=order">HERMES</a></li>
-            <li><a href="products.html?brand=LV&category=order">LV</a></li>
-          </ul>
+          <a href="products.html?category=clothing">Clothing</a>
+          <ul class="dropdown" id="nav-clothing-dropdown"></ul>
         </li>
-        <li><a href="products.html?category=sale" data-i18n="sale">SALE</a></li>
+        <li class="has-dropdown">
+          <a href="#">Product Categories</a>
+          <ul class="dropdown" id="product-categories-nav"></ul>
+        </li>
+        <li><a href="index.html#reviews">Reviews</a></li>
       </ul>
 
       <div class="header__actions">
@@ -70,10 +64,6 @@
           <div class="lang-switcher__dropdown" id="lang-dropdown"></div>
         </div>
         <button data-action="open-search" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
-        <button data-action="open-wishlist" aria-label="Wishlist" style="position:relative">
-          <i class="fa-regular fa-heart"></i>
-          <span class="cart-count wishlist-count" style="background:#666">0</span>
-        </button>
       </div>
     </div>
   </header>
@@ -102,7 +92,7 @@
           <div><h4>Free Shipping</h4><p>For orders over 5M VND</p></div>
         </div>
         <div class="feature-item">
-          <i class="fa-solid fa-shield-check"></i>
+          <i class="fa-solid fa-medal"></i>
           <div><h4>100% genuine leather</h4><p>Top-Tier Quality Assurance</p></div>
         </div>
         <div class="feature-item">
@@ -118,7 +108,7 @@
 
     <!-- Categories -->
     <section class="container">
-      <div class="section-title"><h2>CATEGORIES</h2><p>Shop by brand</p></div>
+      <div class="section-title"><h2>CATEGORIES</h2><p>Browse our collections</p></div>
       <div class="category-grid"></div>
     </section>
 
@@ -142,7 +132,7 @@
     </section>
 
     <!-- Customer Reviews -->
-    <section class="reviews-section">
+    <section class="reviews-section" id="reviews">
       <div class="container">
         <div class="section-title"><h2>WHAT OUR CUSTOMERS SAY</h2><p>Real reviews from real customers</p></div>
         <div id="reviews-container"></div>
@@ -155,8 +145,8 @@
     <div class="container">
       <div class="footer__grid">
         <div>
-          <h3>ALIX STORE</h3>
-          <p>Premium authentic luxury handbags from LV, DIOR, HERMES, CHANEL. Quality guaranteed, top reputation.</p>
+          <h3>DayTime</h3>
+          <p>Premium luxury fashion. Quality guaranteed, top reputation.</p>
           <div class="footer__social">
             <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
             <a href="#"><i class="fa-brands fa-instagram"></i></a>
@@ -175,23 +165,13 @@
         <div>
           <h3 data-i18n="contact">Contact</h3>
           <p>Hotline: 0793.881.656</p>
-          <p>Email: contact@alixstore.com</p>
+          <p>Email: contact@daytime.com</p>
           <p>Ho Chi Minh City, Vietnam</p>
         </div>
       </div>
-      <div class="footer__bottom"><p>&copy; 2024 ALIX STORE. All rights reserved.</p></div>
+      <div class="footer__bottom"><p>&copy; 2024 DayTime. All rights reserved.</p></div>
     </div>
   </footer>
-
-  <!-- Wishlist Drawer -->
-  <div class="wishlist-overlay"></div>
-  <div class="wishlist-drawer">
-    <div class="wishlist-drawer__header">
-      <h3>Wishlist</h3>
-      <button class="wishlist-drawer__close"><i class="fa-solid fa-times"></i></button>
-    </div>
-    <div class="wishlist-drawer__items" style="flex:1;overflow-y:auto;"></div>
-  </div>
 
   <!-- WhatsApp Float -->
   <div class="whatsapp-float-container"></div>
@@ -209,10 +189,22 @@
     document.addEventListener('DOMContentLoaded', async () => {
       await initLang();
       await syncFromServer();
+      renderSiteSettings();
+      renderProductCategoriesNav();
+      renderNavDropdown('nav-bags-dropdown', 'bags');
+      renderNavDropdown('nav-clothing-dropdown', 'clothing');
       renderBanners('#hero-slider');
       renderCategoryCards();
-      renderProductCards(getProducts().filter(p => p.featured));
-      renderProductCards(getProducts(), '#all-products');
+
+      // Featured Products: show featured bag products
+      const bagIds = getBagCategoryIds();
+      const featuredBagProducts = getProducts().filter(p => p.featured && (bagIds.includes(p.productCategory) || bagIds.includes(p.category) || p.brand === 'HERMES'));
+      renderProductCards(featuredBagProducts);
+
+      // All Products: show all products from product categories
+      const allCatIds = getAllProductCategoryIds();
+      const catProducts = getProducts().filter(p => allCatIds.includes(p.productCategory) || allCatIds.includes(p.category));
+      renderProductCards(catProducts.length ? catProducts : getProducts(), '#all-products');
       renderReviews('#reviews-container');
 
       document.querySelectorAll('.filter-bar button[data-brand]').forEach(btn => {
@@ -220,7 +212,8 @@
           document.querySelectorAll('.filter-bar button[data-brand]').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           const brand = btn.dataset.brand;
-          const products = brand === 'ALL' ? getProducts().filter(p => p.featured) : getProducts().filter(p => p.featured && p.brand === brand);
+          const baseProducts = getProducts().filter(p => p.featured && (bagIds.includes(p.productCategory) || bagIds.includes(p.category)));
+          const products = brand === 'ALL' ? baseProducts : baseProducts.filter(p => p.brand === brand);
           renderProductCards(products);
         });
       });

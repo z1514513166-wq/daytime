@@ -1,5 +1,5 @@
 /**
- * ALIX STORE - i18n Multi-language System
+ * DayTime - i18n Multi-language System
  * 10 languages: ar, en, it, es, pt, fr, de, ru, nl, pl
  * Auto-detects via IP geolocation, falls back to English.
  * Usage: __(key) returns translated string. applyLang() updates DOM.
@@ -54,9 +54,9 @@ const TRANSLATIONS = {
     productDetails:'Product Details', productDescription:'Product Description',
     brandStats:'Brand Stats', addToWishlist:'Wishlist', saved:'Saved',
     luxuryCollection:'Luxury Collection',
-    footerTagline:'Premium authentic luxury handbags from LV, DIOR, HERMES, CHANEL.',
-    waMessage:"Hi, I'd like to inquire about your products.",
-    waInquireMsg:"Hi, I'm interested in: {product} — can you share price and availability?",
+    footerTagline:'Premium luxury fashion from DayTime.',
+    waMessage:"Hi, I'd like to inquire about your products at DayTime.",
+    waInquireMsg:"Hi, I'm interested in: {product} from DayTime — can you share price and availability?",
     productNotFound:'Product not found',
     langName:'English',
     all:'ALL',
@@ -287,7 +287,7 @@ let _lang = null;
 
 function getLang() {
   if (_lang) return _lang;
-  _lang = Storage.get('alix_lang', null);
+  _lang = Storage.get('daytime_lang', null);
   if (_lang && LANG_META[_lang]) return _lang;
   _lang = null;
   return null;
@@ -296,7 +296,7 @@ function getLang() {
 function setLang(lang) {
   if (!LANG_META[lang]) return;
   _lang = lang;
-  Storage.set('alix_lang', lang);
+  Storage.set('daytime_lang', lang);
 }
 
 // Translate a key (with optional replacements)

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard - ALIX Admin</title>
+  <title>Dashboard - DayTime Admin</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="css/admin.css">
@@ -11,11 +11,13 @@
 <body>
   <div class="admin-layout">
     <aside class="admin-sidebar">
-      <div class="admin-sidebar__logo"><h2>ALIX</h2><span>Admin Panel</span></div>
+      <div class="admin-sidebar__logo"><h2>DayTime</h2><span class="ad-text" data-key="adminPanel">Admin Panel</span></div>
       <ul class="admin-sidebar__nav">
         <li><a href="index.html" class="active"><i class="fa-solid fa-gauge"></i> <span class="ad-text" data-key="dashboard">Dashboard</span></a></li>
         <li><a href="products.html"><i class="fa-solid fa-bag-shopping"></i> <span class="ad-text" data-key="products">Products</span></a></li>
+        <li><a href="product-categories.html"><i class="fa-solid fa-sitemap"></i> <span class="ad-text" data-key="productCats">Product Categories</span></a></li>
         <li><a href="categories.html"><i class="fa-solid fa-folder"></i> <span class="ad-text" data-key="categories">Categories</span></a></li>
+        <li><a href="settings.html"><i class="fa-solid fa-gear"></i> <span class="ad-text" data-key="settings">Settings</span></a></li>
         <li style="margin-top:20px"><a href="../index.html" target="_blank"><i class="fa-solid fa-store"></i> <span class="ad-text" data-key="viewStore">View Store</span></a></li>
         <li><a href="#" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> <span class="ad-text" data-key="logout">Logout</span></a></li>
       </ul>
@@ -23,58 +25,68 @@
         <div style="display:flex;gap:4px;margin-bottom:8px">
           <button data-admin-lang="en" class="btn btn-sm btn-outline" style="color:#ccc;border-color:#555;font-size:11px">EN</button>
           <button data-admin-lang="zh" class="btn btn-sm btn-outline" style="color:#ccc;border-color:#555;font-size:11px">中文</button>
-          <button data-admin-lang="vi" class="btn btn-sm btn-outline" style="color:#ccc;border-color:#555;font-size:11px">VI</button>
         </div>
-        <span>&copy; 2024 ALIX STORE</span>
+        <span>&copy; 2024 DayTime</span>
       </div>
     </aside>
 
     <main class="admin-main">
-      <div class="admin-header"><h1>Dashboard</h1><a href="products.html" class="btn btn-primary"><i class="fa-solid fa-plus"></i> <span class="ad-text" data-key="addProduct">Add Product</span></a></div>
+      <div class="admin-header"><h1 class="ad-text" data-key="dashboard">Dashboard</h1><a href="products.html" class="btn btn-primary"><i class="fa-solid fa-plus"></i> <span class="ad-text" data-key="addProduct">Add Product</span></a></div>
 
       <!-- Stats -->
       <div class="stats-grid">
-        <div class="stat-card"><div class="stat-card__icon stat-card__icon--products"><i class="fa-solid fa-box"></i></div><div class="stat-card__info"><h3 id="stat-products">0</h3><p>Total Products</p></div></div>
+        <div class="stat-card"><div class="stat-card__icon stat-card__icon--products"><i class="fa-solid fa-box"></i></div><div class="stat-card__info"><h3 id="stat-products">0</h3><p class="ad-text" data-key="totalProducts">Total Products</p></div></div>
         <div class="stat-card"><div class="stat-card__icon stat-card__icon--orders"><i class="fa-solid fa-gem"></i></div><div class="stat-card__info"><h3 id="stat-hermes">0</h3><p>HERMES</p></div></div>
         <div class="stat-card"><div class="stat-card__icon stat-card__icon--revenue"><i class="fa-solid fa-star"></i></div><div class="stat-card__info"><h3 id="stat-chanel">0</h3><p>CHANEL</p></div></div>
         <div class="stat-card"><div class="stat-card__icon stat-card__icon--pending"><i class="fa-solid fa-heart"></i></div><div class="stat-card__info"><h3 id="stat-dior">0</h3><p>DIOR</p></div></div>
       </div>
       <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
         <div class="stat-card"><div class="stat-card__icon stat-card__icon--products"><i class="fa-solid fa-bag-shopping"></i></div><div class="stat-card__info"><h3 id="stat-lv">0</h3><p>LV</p></div></div>
-        <div class="stat-card"><div class="stat-card__icon stat-card__icon--revenue"><i class="fa-solid fa-image"></i></div><div class="stat-card__info"><h3 id="stat-banners">0</h3><p>Banners</p></div></div>
-        <div class="stat-card"><div class="stat-card__icon stat-card__icon--orders"><i class="fa-solid fa-star"></i></div><div class="stat-card__info"><h3 id="stat-reviews">0</h3><p>Reviews</p></div></div>
-        <div class="stat-card"><div class="stat-card__icon stat-card__icon--pending"><i class="fa-solid fa-folder"></i></div><div class="stat-card__info"><h3 id="stat-categories">0</h3><p>Categories</p></div></div>
+        <div class="stat-card"><div class="stat-card__icon stat-card__icon--revenue"><i class="fa-solid fa-image"></i></div><div class="stat-card__info"><h3 id="stat-banners">0</h3><p class="ad-text" data-key="banners">Banners</p></div></div>
+        <div class="stat-card"><div class="stat-card__icon stat-card__icon--orders"><i class="fa-solid fa-star"></i></div><div class="stat-card__info"><h3 id="stat-reviews">0</h3><p class="ad-text" data-key="reviews">Reviews</p></div></div>
+        <div class="stat-card"><div class="stat-card__icon stat-card__icon--pending"><i class="fa-solid fa-folder"></i></div><div class="stat-card__info"><h3 id="stat-categories">0</h3><p class="ad-text" data-key="categories">Categories</p></div></div>
+      </div>
+
+      <!-- Visitor Stats -->
+      <div class="admin-card" style="margin-bottom:30px">
+        <div class="admin-card__header"><h3><i class="fa-solid fa-chart-line" style="color:#1565c0"></i> Daily Visitors</h3></div>
+        <div style="padding:24px">
+          <div style="display:flex;gap:30px;margin-bottom:20px">
+            <div><span style="font-size:36px;font-weight:700;color:#1565c0" id="stat-visitors-today">0</span><p style="color:#888;font-size:13px">Today</p></div>
+            <div><span style="font-size:36px;font-weight:700;color:#666" id="stat-visitors-total">0</span><p style="color:#888;font-size:13px">Total</p></div>
+          </div>
+          <div id="visitor-chart" style="display:flex;gap:4px;align-items:flex-end;height:80px"></div>
+        </div>
       </div>
 
       <!-- WhatsApp Settings -->
       <div class="admin-card" style="margin-bottom:30px">
         <div class="admin-card__header"><h3><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> WhatsApp Settings</h3></div>
         <div style="padding:24px">
-          <p style="color:var(--admin-text-light);margin-bottom:16px">Set the WhatsApp number for all inquiry links. Enter with country code (no + or spaces).</p>
+          <p style="color:var(--admin-text-light);margin-bottom:16px">Enter the full WhatsApp link (e.g. https://wa.me/84123456789). Product inquiry messages will be appended automatically.</p>
           <div style="display:flex;gap:12px;align-items:flex-end">
-            <div class="form-group" style="flex:1;margin-bottom:0"><label>WhatsApp Number</label><input type="text" id="whatsapp-number" placeholder="84123456789" style="font-size:18px;font-weight:600"></div>
-            <button class="btn btn-primary" onclick="saveWhatsAppSetting()" style="height:44px"><i class="fa-solid fa-save"></i> Save</button>
+            <div class="form-group" style="flex:1;margin-bottom:0"><label>WhatsApp Link</label><input type="text" id="whatsapp-link" placeholder="https://wa.me/84123456789" style="font-size:16px;font-weight:500"></div>
+            <button class="btn btn-primary" onclick="saveWhatsAppSetting()" style="height:44px"><i class="fa-solid fa-save"></i> <span class="ad-text" data-key="save">Save</span></button>
           </div>
-          <p style="margin-top:8px;font-size:12px;color:var(--admin-text-light)">Current: <span id="current-wa-link" style="color:var(--admin-info)"></span></p>
         </div>
       </div>
 
       <!-- Banners -->
       <div class="admin-card" style="margin-bottom:30px">
-        <div class="admin-card__header"><h3><i class="fa-solid fa-images"></i> Homepage Banners</h3><button class="btn btn-primary btn-sm" onclick="openBannerModal()"><i class="fa-solid fa-plus"></i> Add Banner</button></div>
+        <div class="admin-card__header"><h3><i class="fa-solid fa-images"></i> Homepage Banners</h3><button class="btn btn-primary btn-sm" onclick="openBannerModal()"><i class="fa-solid fa-plus"></i> <span class="ad-text" data-key="addBanner">Add Banner</span></button></div>
         <table class="admin-table" id="banner-table"><thead><tr><th>Image</th><th>Title</th><th>Link</th><th>Actions</th></tr></thead><tbody></tbody></table>
       </div>
 
       <!-- Reviews -->
       <div class="admin-card" style="margin-bottom:30px">
-        <div class="admin-card__header"><h3><i class="fa-solid fa-star" style="color:#f5a623"></i> Customer Reviews</h3><button class="btn btn-primary btn-sm" onclick="openReviewModal()"><i class="fa-solid fa-plus"></i> Add Review</button></div>
+        <div class="admin-card__header"><h3><i class="fa-solid fa-star" style="color:#f5a623"></i> Customer Reviews</h3><button class="btn btn-primary btn-sm" onclick="openReviewModal()"><i class="fa-solid fa-plus"></i> <span class="ad-text" data-key="addReview">Add Review</span></button></div>
         <table class="admin-table" id="review-table"><thead><tr><th>Image</th><th>Caption</th><th>Date</th><th>Actions</th></tr></thead><tbody></tbody></table>
       </div>
 
       <!-- Quick Links -->
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
-        <a href="products.html" style="background:linear-gradient(135deg,#1a1a2e,#16213e);color:#fff;padding:24px;border-radius:12px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600"><i class="fa-solid fa-bag-shopping" style="font-size:28px;opacity:0.6"></i> Manage Products</a>
-        <a href="categories.html" style="background:linear-gradient(135deg,#0d1b2a,#1b2838);color:#fff;padding:24px;border-radius:12px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600"><i class="fa-solid fa-folder" style="font-size:28px;opacity:0.6"></i> Manage Categories</a>
+        <a href="products.html" style="background:linear-gradient(135deg,#1a1a2e,#16213e);color:#fff;padding:24px;border-radius:12px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600"><i class="fa-solid fa-bag-shopping" style="font-size:28px;opacity:0.6"></i> <span class="ad-text" data-key="manageProducts">Manage Products</span></a>
+        <a href="categories.html" style="background:linear-gradient(135deg,#0d1b2a,#1b2838);color:#fff;padding:24px;border-radius:12px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600"><i class="fa-solid fa-folder" style="font-size:28px;opacity:0.6"></i> <span class="ad-text" data-key="manageCategories">Manage Categories</span></a>
       </div>
     </main>
   </div>
@@ -123,11 +135,7 @@
       renderDashboard();
       renderBannerTable();
       renderReviewTable();
-      // WA link preview
-      document.getElementById('whatsapp-number').addEventListener('input', function() {
-        const v = this.value.replace(/[^0-9]/g, ''); const el = document.getElementById('current-wa-link');
-        if (el && v) el.textContent = 'https://wa.me/' + v + '?text=...';
-      });
+      renderVisitorStats();
     });
   </script>
 </body>

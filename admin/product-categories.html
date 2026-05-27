@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Categories - DayTime Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <style>
+    .cat-tree { list-style: none; }
+    .cat-tree__item { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; margin-bottom: 8px; }
+    .cat-tree__header { display: flex; align-items: center; gap: 12px; padding: 12px 16px; cursor: pointer; }
+    .cat-tree__header img { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; }
+    .cat-tree__header .name-en { font-weight: 600; min-width: 120px; }
+    .cat-tree__header .name-zh { color: #666; min-width: 80px; }
+    .cat-tree__header .sub-count { font-size: 12px; color: #999; background: #f0f0f0; padding: 2px 10px; border-radius: 12px; }
+    .cat-tree__header .expand-icon { transition: transform 0.2s; color: #999; font-size: 12px; }
+    .cat-tree__header .expand-icon.open { transform: rotate(90deg); }
+    .cat-tree__actions { margin-left: auto; display: flex; gap: 6px; }
+    .cat-tree__children { display: none; border-top: 1px solid #f0f0f0; padding: 8px 16px 8px 56px; background: #fafafa; border-radius: 0 0 8px 8px; }
+    .cat-tree__children.open { display: block; }
+    .cat-tree__child { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f0; }
+    .cat-tree__child:last-child { border-bottom: none; }
+    .cat-tree__child .name-en { font-weight: 500; min-width: 120px; font-size: 14px; }
+    .cat-tree__child .name-zh { color: #666; font-size: 13px; }
+    .cat-tree__add-child { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; font-size: 12px; color: #1565c0; cursor: pointer; margin-top: 6px; }
+    .cat-tree__add-child:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__logo"><h2>DayTime</h2><span class="ad-text" data-key="adminPanel">Admin Panel</span></div>
+      <ul class="admin-sidebar__nav">
+        <li><a href="index.html"><i class="fa-solid fa-gauge"></i> <span class="ad-text" data-key="dashboard">Dashboard</span></a></li>
+        <li><a href="products.html"><i class="fa-solid fa-bag-shopping"></i> <span class="ad-text" data-key="products">Products</span></a></li>
+        <li><a href="product-categories.html" class="active"><i class="fa-solid fa-sitemap"></i> <span class="ad-text" data-key="productCats">Product Categories</span></a></li>
+        <li><a href="categories.html"><i class="fa-solid fa-folder"></i> <span class="ad-text" data-key="categories">Categories</span></a></li>
+        <li><a href="settings.html"><i class="fa-solid fa-gear"></i> <span class="ad-text" data-key="settings">Settings</span></a></li>
+        <li style="margin-top:20px"><a href="../index.html" target="_blank"><i class="fa-solid fa-store"></i> <span class="ad-text" data-key="viewStore">View Store</span></a></li>
+        <li><a href="#" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> <span class="ad-text" data-key="logout">Logout</span></a></li>
+      </ul>
+      <div class="admin-sidebar__footer">
+        <div style="display:flex;gap:4px;margin-bottom:8px">
+          <button data-admin-lang="en" class="btn btn-sm btn-outline" style="color:#ccc;border-color:#555;font-size:11px">EN</button>
+          <button data-admin-lang="zh" class="btn btn-sm btn-outline" style="color:#ccc;border-color:#555;font-size:11px">中文</button>
+        </div>
+        <span>&copy; 2024 DayTime</span>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-header">
+        <h1 class="ad-text" data-key="productCats">Product Categories</h1>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline btn-sm" onclick="expandAll()"><i class="fa-solid fa-arrows-down-to-line"></i> <span class="ad-text" data-key="expandAll">Expand All</span></button>
+          <button class="btn btn-outline btn-sm" onclick="collapseAll()"><i class="fa-solid fa-arrows-up-to-line"></i> <span class="ad-text" data-key="collapseAll">Collapse All</span></button>
+          <button class="btn btn-primary" onclick="openProductCatModal()"><i class="fa-solid fa-plus"></i> <span class="ad-text" data-key="addTopCat">Add Top Category</span></button>
+        </div>
+      </div>
+
+      <div class="admin-card" style="padding:20px">
+        <div id="product-cat-tree"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Product Category Modal -->
+  <div class="modal-overlay" id="product-cat-modal">
+    <div class="modal" style="width:550px">
+      <button class="modal__close" onclick="closeProductCatModal()"><i class="fa-solid fa-times"></i></button>
+      <h3 id="product-cat-modal-title">Add Category</h3>
+      <form id="product-cat-form" onsubmit="saveProductCat(event)">
+        <input type="hidden" name="editId">
+        <input type="hidden" name="editParent">
+        <div class="form-group">
+          <label>Category ID *</label>
+          <input type="text" name="id" required placeholder="e.g. bags, shoulder-bags">
+          <small style="color:#888">Unique ID, no spaces. Used in URLs.</small>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Name (English) *</label><input type="text" name="nameEn" required placeholder="e.g. Bags, Shoulder Bags"></div>
+          <div class="form-group"><label>名称 (中文) *</label><input type="text" name="nameZh" required placeholder="e.g. 包包, 单肩包"></div>
+        </div>
+        <div class="form-group">
+          <label>Parent Category</label>
+          <select name="parent">
+            <option value="">— Top Level (no parent) —</option>
+          </select>
+          <small style="color:#888">Leave empty for top-level category. Select a parent for sub-category.</small>
+        </div>
+        <div class="form-group">
+          <label>Image URL</label>
+          <div class="image-upload-area" onclick="this.querySelector('input[type=file]').click()" style="border:2px dashed #ddd;border-radius:8px;padding:20px;text-align:center;cursor:pointer;margin-bottom:8px">
+            <i class="fa-solid fa-cloud-arrow-up" style="font-size:24px;color:#999"></i>
+            <small style="display:block;color:#999;margin-top:4px" class="ad-text" data-key="imageUploadHint">Click to upload image (max 2MB)</small>
+            <input type="file" accept="image/*" style="display:none" onchange="handleProductCatImageUpload(this)">
+            <img id="product-cat-image-preview" src="" style="max-width:200px;max-height:120px;display:none;margin:10px auto 0;border-radius:6px">
+          </div>
+          <input type="text" name="image" placeholder="Or paste image URL">
+        </div>
+        <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:20px">
+          <button type="button" class="btn btn-outline" onclick="closeProductCatModal()"><span class="ad-text" data-key="cancel">Cancel</span></button>
+          <button type="submit" class="btn btn-primary"><span class="ad-text" data-key="save">Save</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    // Populate parent select in modal
+    function populateParentSelect(excludeId) {
+      const sel = document.querySelector('#product-cat-form [name="parent"]');
+      sel.innerHTML = '<option value="">— Top Level (no parent) —</option>';
+      getProductCategories().forEach(cat => {
+        if (cat.id !== excludeId) {
+          sel.innerHTML += `<option value="${cat.id}" style="font-weight:700">${cat.name.en} / ${cat.name.zh || ''} (L1)</option>`;
+        }
+        if (cat.children) cat.children.forEach(sub => {
+          if (sub.id !== excludeId) {
+            sel.innerHTML += `<option value="${sub.id}">&nbsp;&nbsp;↳ ${sub.name.en} / ${sub.name.zh || ''} (L2)</option>`;
+          }
+        });
+      });
+    }
+
+    // Handle image upload
+    async function handleProductCatImageUpload(input) {
+      const file = input.files[0]; if (!file) return;
+      if (file.size > 2 * 1024 * 1024) { alert('Image too large. Max 2MB.'); return; }
+      try {
+        const base64 = await fileToBase64(file);
+        document.querySelector('#product-cat-form [name="image"]').value = base64;
+        const preview = document.getElementById('product-cat-image-preview');
+        if (preview) { preview.src = base64; preview.style.display = 'block'; }
+      } catch (e) { alert('Failed to read image file.'); }
+    }
+
+    // URL input handler
+    document.querySelector('#product-cat-form [name="image"]').addEventListener('input', function() {
+      const preview = document.getElementById('product-cat-image-preview');
+      if (preview) { preview.src = this.value; preview.style.display = this.value ? 'block' : 'none'; }
+    });
+
+    // Expand/Collapse all
+    function expandAll() {
+      document.querySelectorAll('.cat-tree__children').forEach(c => c.classList.add('open'));
+      document.querySelectorAll('.cat-tree__header .expand-icon').forEach(i => i.classList.add('open'));
+    }
+    function collapseAll() {
+      document.querySelectorAll('.cat-tree__children').forEach(c => c.classList.remove('open'));
+      document.querySelectorAll('.cat-tree__header .expand-icon').forEach(i => i.classList.remove('open'));
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (!checkAuth()) return;
+      await syncFromServer();
+      initAdminLang();
+      renderProductCategoryTree();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - DayTime Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <style>
+    .settings-section { background: #fff; border-radius: 12px; padding: 24px; margin-bottom: 24px; border: 1px solid #e0e0e0; }
+    .settings-section h3 { font-size: 16px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .settings-section h3 i { color: #999; width: 20px; }
+    .link-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0f0f0; }
+    .link-row:last-child { border-bottom: none; }
+    .link-row input { flex: 1; }
+    .link-row .btn { flex-shrink: 0; }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__logo"><h2>DayTime</h2><span class="ad-text" data-key="adminPanel">Admin Panel</span></div>
+      <ul class="admin-sidebar__nav">
+        <li><a href="index.html"><i class="fa-solid fa-gauge"></i> <span class="ad-text" data-key="dashboard">Dashboard</span></a></li>
+        <li><a href="products.html"><i class="fa-solid fa-bag-shopping"></i> <span class="ad-text" data-key="products">Products</span></a></li>
+        <li><a href="product-categories.html"><i class="fa-solid fa-sitemap"></i> <span class="ad-text" data-key="productCats">Product Categories</span></a></li>
+        <li><a href="categories.html"><i class="fa-solid fa-folder"></i> <span class="ad-text" data-key="categories">Categories</span></a></li>
+        <li><a href="settings.html" class="active"><i class="fa-solid fa-gear"></i> <span class="ad-text" data-key="settings">Settings</span></a></li>
+        <li style="margin-top:20px"><a href="../index.html" target="_blank"><i class="fa-solid fa-store"></i> <span class="ad-text" data-key="viewStore">View Store</span></a></li>
+        <li><a href="#" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> <span class="ad-text" data-key="logout">Logout</span></a></li>
+      </ul>
+      <div class="admin-sidebar__footer">
+        <div style="display:flex;gap:4px;margin-bottom:8px">
+          <button data-admin-lang="en" class="btn btn-sm btn-outline" style="color:#ccc;border-color:#555;font-size:11px">EN</button>
+          <button data-admin-lang="zh" class="btn btn-sm btn-outline" style="color:#ccc;border-color:#555;font-size:11px">中文</button>
+        </div>
+        <span>&copy; 2024 DayTime</span>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-header"><h1 class="ad-text" data-key="siteSettings">Site Settings</h1></div>
+
+      <!-- Contact Info -->
+      <div class="settings-section">
+        <h3><i class="fa-solid fa-address-book"></i> <span class="ad-text" data-key="contactSettings">Contact Settings</span></h3>
+        <div class="form-row">
+          <div class="form-group"><label class="ad-text" data-key="hotline">Hotline</label><input name="hotline" placeholder="0793.881.656"></div>
+          <div class="form-group"><label class="ad-text" data-key="email">Email</label><input name="email" placeholder="contact@daytime.com"></div>
+        </div>
+        <div class="form-group"><label class="ad-text" data-key="address">Address</label><input name="address" placeholder="Ho Chi Minh City, Vietnam"></div>
+      </div>
+
+      <!-- Social Links -->
+      <div class="settings-section">
+        <h3><i class="fa-solid fa-share-nodes"></i> <span class="ad-text" data-key="socialLinks">Social Links</span></h3>
+        <div class="form-row">
+          <div class="form-group"><label class="ad-text" data-key="facebook">Facebook</label><input name="social_facebook" placeholder="https://facebook.com"></div>
+          <div class="form-group"><label class="ad-text" data-key="instagram">Instagram</label><input name="social_instagram" placeholder="https://instagram.com"></div>
+        </div>
+        <div class="form-group"><label class="ad-text" data-key="tiktok">TikTok</label><input name="social_tiktok" placeholder="#"></div>
+      </div>
+
+      <!-- Top Bar Links -->
+      <div class="settings-section">
+        <h3><i class="fa-solid fa-bars-staggered"></i> <span class="ad-text" data-key="topBarLinks">Top Bar Links</span></h3>
+        <div id="topbar-links"></div>
+        <button class="btn btn-outline btn-sm" style="margin-top:12px" onclick="addLink('topbar')"><i class="fa-solid fa-plus"></i> <span class="ad-text" data-key="add">Add</span></button>
+      </div>
+
+      <!-- Footer Links -->
+      <div class="settings-section">
+        <h3><i class="fa-solid fa-link"></i> <span class="ad-text" data-key="footerSettings">Footer Links</span></h3>
+        <div id="footer-links"></div>
+        <button class="btn btn-outline btn-sm" style="margin-top:12px" onclick="addLink('footer')"><i class="fa-solid fa-plus"></i> <span class="ad-text" data-key="add">Add</span></button>
+      </div>
+
+      <!-- Save -->
+      <button class="btn btn-primary" style="width:100%;padding:14px;font-size:16px;margin-bottom:40px" onclick="saveAllSettings()"><i class="fa-solid fa-save"></i> <span class="ad-text" data-key="saveSettings">Save Settings</span></button>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    function loadSettings() {
+      const s = getSiteSettings();
+      document.querySelector('[name="hotline"]').value = s.hotline || '';
+      document.querySelector('[name="email"]').value = s.email || '';
+      document.querySelector('[name="address"]').value = s.address || '';
+      document.querySelector('[name="social_facebook"]').value = (s.social && s.social.facebook) || '';
+      document.querySelector('[name="social_instagram"]').value = (s.social && s.social.instagram) || '';
+      document.querySelector('[name="social_tiktok"]').value = (s.social && s.social.tiktok) || '';
+      renderLinkRows();
+    }
+
+    function renderLinkRows() {
+      const s = getSiteSettings();
+      renderLinkSection('topbar-links', s.topBarLinks || [], 'topbar');
+      renderLinkSection('footer-links', s.footerLinks || [], 'footer');
+    }
+
+    function renderLinkSection(containerId, links, section) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      if (!links.length) {
+        container.innerHTML = '<p style="color:#999;font-size:13px">No links yet.</p>';
+        return;
+      }
+      container.innerHTML = links.map((l, i) => `
+        <div class="link-row">
+          <input type="text" placeholder="Key" value="${l.key || ''}" data-section="${section}" data-index="${i}" data-field="key" style="max-width:140px">
+          <input type="text" placeholder="Text" value="${l.text || ''}" data-section="${section}" data-index="${i}" data-field="text">
+          <input type="text" placeholder="URL" value="${l.url || ''}" data-section="${section}" data-index="${i}" data-field="url">
+          <button class="btn btn-danger btn-sm" onclick="deleteLink('${section}', ${i})"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      `).join('');
+    }
+
+    function addLink(section) {
+      const s = getSiteSettings();
+      const arr = section === 'topbar' ? (s.topBarLinks || []) : (s.footerLinks || []);
+      arr.push({ key: '', text: '', url: '#' });
+      renderLinkRows();
+    }
+
+    function deleteLink(section, index) {
+      const s = getSiteSettings();
+      const arr = section === 'topbar' ? (s.topBarLinks || []) : (s.footerLinks || []);
+      arr.splice(index, 1);
+      renderLinkRows();
+    }
+
+    function saveAllSettings() {
+      const collectLinks = (section) => {
+        const rows = document.querySelectorAll(`input[data-section="${section}"][data-field="key"]`);
+        return Array.from(rows).map(inp => {
+          const i = inp.dataset.index;
+          return {
+            key: inp.value.trim(),
+            text: document.querySelector(`input[data-section="${section}"][data-index="${i}"][data-field="text"]`)?.value.trim() || '',
+            url: document.querySelector(`input[data-section="${section}"][data-index="${i}"][data-field="url"]`)?.value.trim() || '#'
+          };
+        });
+      };
+
+      const settings = {
+        hotline: document.querySelector('[name="hotline"]').value.trim(),
+        email: document.querySelector('[name="email"]').value.trim(),
+        address: document.querySelector('[name="address"]').value.trim(),
+        social: {
+          facebook: document.querySelector('[name="social_facebook"]').value.trim(),
+          instagram: document.querySelector('[name="social_instagram"]').value.trim(),
+          tiktok: document.querySelector('[name="social_tiktok"]').value.trim(),
+          email: document.querySelector('[name="email"]').value.trim()
+        },
+        footerLinks: collectLinks('footer'),
+        topBarLinks: collectLinks('topbar')
+      };
+
+      saveSiteSettings(settings);
+      showAdminToast(ad('settingsSaved'));
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (!checkAuth()) return;
+      await syncFromServer();
+      initAdminLang();
+      loadSettings();
+    });
+  </script>
+</body>
+</html>

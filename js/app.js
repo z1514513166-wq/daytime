@@ -1,15 +1,16 @@
 /**
- * ALIX STORE - Main Application Logic
+ * DayTime - Main Application Logic
  * Pure inquiry/catalog site with WhatsApp CTAs
  * Uses __() for i18n translations
  */
 document.addEventListener('DOMContentLoaded', () => {
-  initWishlist();
   initSearch();
   initMobileMenu();
   initScrollToTop();
   initLangSwitcher();
-  renderWishlistCount();
+  renderSiteSettings();
+  // Track page view
+  fetch('/api/track', { method: 'POST' }).catch(() => {});
 });
 
 // ========== Language Switcher ==========
@@ -58,22 +59,20 @@ function renderLanguageDependentContent() {
       renderProductCards(products, '.product-grid');
     } catch(e) {}
   }
-  // Re-render wishlist if open
-  if (document.querySelector('.wishlist-drawer.open')) {
-    renderWishlist();
-  }
   // Re-render search placeholder
   const searchInput = document.querySelector('.search-overlay input');
   if (searchInput) searchInput.placeholder = __('search');
+  // Re-apply site settings (footer/topbar)
+  renderSiteSettings();
 }
 
 // ========== WhatsApp Float ==========
 function initWhatsAppFloat() {
   const container = document.querySelector('.whatsapp-float-container');
   if (!container) return;
-  const number = getWhatsAppNumber();
+  const waLink = getWhatsAppLink();
   container.innerHTML = `
-    <a href="https://wa.me/${number}?text=${encodeURIComponent(__('waMessage'))}" target="_blank" rel="noopener" class="whatsapp-float">
+    <a href="${waLink}" target="_blank" rel="noopener" class="whatsapp-float">
       <i class="fa-brands fa-whatsapp"></i>
       <span>${__('chatWA')}</span>
     </a>`;
@@ -94,7 +93,7 @@ function renderBanners(containerSelector) {
   if (!track) return;
   track.innerHTML = banners.map(b => `
     <li class="splide__slide">
-      <a href="${b.link || '#'}"><img src="${b.image}" alt="${b.title || ''}" onerror="this.src='https://placehold.co/1440x736/111/fff?text=ALIX'"></a>
+      <a href="${b.link || '#'}"><img src="${b.image}" alt="${b.title || ''}" onerror="this.src='https://placehold.co/1440x736/111/fff?text=DayTime'"></a>
     </li>`).join('');
 
   if (typeof Splide !== 'undefined') {
@@ -129,31 +128,6 @@ function renderReviews(containerSelector) {
     }
   }, 100);
 }
-
-// ========== Wishlist ==========
-function initWishlist() {
-  const overlay = document.querySelector('.wishlist-overlay');
-  const drawer = document.querySelector('.wishlist-drawer');
-  if (!overlay || !drawer) return;
-  document.querySelectorAll('[data-action="open-wishlist"]').forEach(b => b.addEventListener('click', () => openWishlist()));
-  overlay.addEventListener('click', closeWishlist);
-  drawer.querySelector('.wishlist-drawer__close')?.addEventListener('click', closeWishlist);
-}
-function openWishlist() { renderWishlist(); document.querySelector('.wishlist-overlay')?.classList.add('open'); document.querySelector('.wishlist-drawer')?.classList.add('open'); }
-function closeWishlist() { document.querySelector('.wishlist-overlay')?.classList.remove('open'); document.querySelector('.wishlist-drawer')?.classList.remove('open'); }
-
-function renderWishlist() {
-  const container = document.querySelector('.wishlist-drawer__items');
-  if (!container) return;
-  const wishlist = getWishlist(), products = getProducts();
-  if (!wishlist.length) { container.innerHTML = `<div class="cart-empty"><i class="fa-regular fa-heart"></i><p>${__('noWishlist')}</p></div>`; return; }
-  container.innerHTML = wishlist.map(id => {
-    const p = products.find(p => p.id == id); if (!p) return '';
-    return `<div class="cart-item"><img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/80x100/eee/999'"><div class="cart-item__info"><div class="cart-item__name">${p.name}</div><div class="cart-item__price">${formatPrice(p.price)}</div><button class="btn btn-sm btn-outline" style="margin-top:6px" onclick="window.inquireWhatsApp('${p.name.replace(/'/g, "\\'")}', '${p.whatsapp || ''}')"><i class="fa-brands fa-whatsapp"></i> ${__('addToWishlist')}</button><div class="cart-item__remove" onclick="window.toggleWishlistHandler(${p.id})">${__('remove')}</div></div></div>`;
-  }).join('');
-}
-function renderWishlistCount() { document.querySelectorAll('.wishlist-count').forEach(el => { el.textContent = getWishlist().length; }); }
-window.toggleWishlistHandler = (id) => { toggleWishlist(Number(id)); renderWishlistCount(); renderProductCards(); if (document.querySelector('.wishlist-drawer.open')) renderWishlist(); };
 
 // ========== Search ==========
 function initSearch() {
@@ -201,15 +175,13 @@ function renderProductCards(products, containerSelector) {
   if (containerSelector === '.product-grid') {
     container.dataset.products = JSON.stringify(products);
   }
-  const wishlist = getWishlist();
   container.innerHTML = products.map(p => {
-    const liked = wishlist.includes(p.id), discount = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+    const discount = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
     const waNumber = p.whatsapp || '';
     return `<div class="product-card" data-id="${p.id}">
       <div class="product-card__image">
-        <a href="product-detail.html?id=${p.id}"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/600x750/eee/999?text=ALIX'"></a>
+        <a href="product-detail.html?id=${p.id}"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/600x750/eee/999?text=DayTime'"></a>
         ${discount > 0 ? `<span class="product-card__badge">-${discount}%</span>` : ''}
-        <button class="product-card__wishlist ${liked ? 'active' : ''}" onclick="window.toggleWishlistHandler(${p.id})"><i class="fa-${liked ? 'solid' : 'regular'} fa-heart"></i></button>
         <div class="product-card__actions">
           <button class="product-card__inquiry" onclick="event.preventDefault(); window.inquireWhatsApp('${p.name.replace(/'/g, "\\'")}', '${waNumber}')"><i class="fa-brands fa-whatsapp"></i> ${__('inquireWA')}</button>
         </div>
@@ -218,15 +190,176 @@ function renderProductCards(products, containerSelector) {
         <div class="product-card__brand">${p.brand}</div>
         <a href="product-detail.html?id=${p.id}"><div class="product-card__name">${p.name}</div></a>
         <div class="product-card__price"><span class="current">${formatPrice(p.price)}</span>${p.oldPrice ? `<span class="old">${formatPrice(p.oldPrice)}</span>` : ''}</div>
-      </div></div>`;
+      </div>
+      <button class="product-card__inquiry-mobile" onclick="event.preventDefault(); window.inquireWhatsApp('${p.name.replace(/'/g, "\\'")}', '${waNumber}')"><i class="fa-brands fa-whatsapp"></i> ${__('inquireWA')}</button>
+    </div>`;
   }).join('');
 }
 
-// ========== Category Cards ==========
+// ========== Nav Dropdown for Bags/Clothing ==========
+function renderNavDropdown(elementId, parentCategoryId) {
+  const container = document.getElementById(elementId);
+  if (!container) return;
+  const cats = getProductCategories();
+  const parent = cats.find(c => c.id === parentCategoryId);
+  if (!parent || !parent.children || !parent.children.length) {
+    container.innerHTML = '<li><a href="products.html">All</a></li>';
+    return;
+  }
+  container.innerHTML = parent.children.map(sub => {
+    const subChildren = sub.children && sub.children.length
+      ? `<ul class="dropdown dropdown--sub">${sub.children.map(ch => `<li><a href="products.html?category=${ch.id}">${ch.name.en}</a></li>`).join('')}</ul>`
+      : '';
+    return `<li class="${subChildren ? 'has-dropdown' : ''}">
+      <a href="products.html?category=${sub.id}">${sub.name.en}</a>
+      ${subChildren}
+    </li>`;
+  }).join('');
+}
+
+// ========== Product Categories Nav Dropdown ==========
+function renderProductCategoriesNav() {
+  const container = document.getElementById('product-categories-nav');
+  if (!container) return;
+  const cats = getProductCategories();
+  if (!cats.length) { container.innerHTML = '<li><a href="products.html">All Categories</a></li>'; return; }
+  container.innerHTML = cats.map(cat => {
+    const subItems = cat.children && cat.children.length
+      ? `<ul class="dropdown dropdown--sub">${cat.children.map(sub => {
+        const subChildren = sub.children && sub.children.length
+          ? `<ul class="dropdown dropdown--sub">${sub.children.map(ch => `<li><a href="products.html?category=${ch.id}">${ch.name.en}</a></li>`).join('')}</ul>`
+          : '';
+        return `<li class="${subChildren ? 'has-dropdown' : ''}"><a href="products.html?category=${sub.id}">${sub.name.en}</a>${subChildren}</li>`;
+      }).join('')}</ul>`
+      : '';
+    return `<li class="has-dropdown">
+      <a href="products.html?category=${cat.id}">${cat.name.en}</a>
+      ${subItems}
+    </li>`;
+  }).join('');
+}
+
+// ========== Site Settings Renderer ==========
+function renderSiteSettings() {
+  const s = getSiteSettings();
+
+  // Top bar phone
+  const topPhone = document.querySelector('.top-bar__phone');
+  if (topPhone && s.hotline) {
+    topPhone.innerHTML = `<i class="fa-solid fa-phone"></i> Hotline: ${s.hotline}`;
+  }
+
+  // Top bar social links
+  const topBarLeft = document.querySelector('.top-bar__left');
+  if (topBarLeft && s.social) {
+    const existingSocial = topBarLeft.querySelectorAll('a[target="_blank"]');
+    const socialData = [
+      { icon: 'fa-brands fa-facebook-f', url: s.social.facebook },
+      { icon: 'fa-brands fa-instagram', url: s.social.instagram }
+    ];
+    existingSocial.forEach((a, i) => {
+      if (socialData[i]) {
+        a.href = socialData[i].url || '#';
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener');
+      }
+    });
+    // Update top bar custom links
+    const customLinks = topBarLeft.querySelectorAll('a[data-i18n]');
+    const topBarLinks = s.topBarLinks || [];
+    customLinks.forEach((a, i) => {
+      if (topBarLinks[i]) {
+        a.href = topBarLinks[i].url || '#';
+        a.setAttribute('data-i18n', topBarLinks[i].key);
+        a.textContent = topBarLinks[i].text;
+      }
+    });
+  }
+
+  // Footer contact info
+  const footerGrid = document.querySelector('.footer__grid');
+  if (footerGrid) {
+    const contactDiv = footerGrid.querySelectorAll('div')[3];
+    if (contactDiv && s.hotline) {
+      const items = contactDiv.querySelectorAll('p');
+      if (items[0]) items[0].textContent = 'Hotline: ' + s.hotline;
+      if (items[1] && s.email) items[1].textContent = 'Email: ' + s.email;
+      if (items[2] && s.address) items[2].textContent = s.address;
+    }
+  }
+
+  // Footer social links
+  if (s.social) {
+    const footerSocial = document.querySelector('.footer__social');
+    if (footerSocial) {
+      const links = footerSocial.querySelectorAll('a');
+      const urls = [s.social.facebook, s.social.instagram, s.social.tiktok, 'mailto:' + (s.social.email || s.email)];
+      links.forEach((a, i) => { if (urls[i]) a.href = urls[i]; });
+    }
+  }
+
+  // Footer policy links
+  const policyUl = document.querySelector('.footer__grid div:nth-child(2) ul');
+  if (policyUl && s.footerLinks) {
+    const policies = s.footerLinks.slice(0, 4);
+    const existing = policyUl.querySelectorAll('li a');
+    policies.forEach((p, i) => {
+      if (existing[i]) {
+        existing[i].textContent = p.text;
+        existing[i].href = p.url || '#';
+        existing[i].setAttribute('data-i18n', p.key);
+      }
+    });
+  }
+
+  // Footer support links
+  const supportUl = document.querySelector('.footer__grid div:nth-child(3) ul');
+  if (supportUl && s.topBarLinks) {
+    const supportLinks = s.topBarLinks.slice(0, 2);
+    const existing = supportUl.querySelectorAll('li a');
+    supportLinks.forEach((p, i) => {
+      if (existing[i]) {
+        existing[i].textContent = p.text;
+        existing[i].href = p.url || '#';
+        existing[i].setAttribute('data-i18n', p.key);
+      }
+    });
+  }
+}
+
+// ========== Category Cards (product categories, Level 1) ==========
 function renderCategoryCards() {
   const container = document.querySelector('.category-grid'); if (!container) return;
-  const cats = getCategories();
+  const cats = getProductCategories();
   container.innerHTML = cats.map(c => {
-    return `<a href="products.html?brand=${c.id}" class="category-card"><img src="${c.image}" alt="${c.name}" onerror="this.src='https://placehold.co/400x400/111/fff?text=${encodeURIComponent(c.name)}'"><div class="category-card__overlay"><h3>${c.name}</h3></div></a>`;
+    return `<a href="products.html?category=${c.id}" class="category-card"><img src="${c.image}" alt="${c.name.en}" onerror="this.src='https://placehold.co/400x400/111/fff?text=DayTime'"><div class="category-card__overlay"><h3>${c.name.en}</h3></div></a>`;
   }).join('');
+}
+
+// ========== Get all leaf product category IDs ==========
+function getBagCategoryIds() {
+  const cats = getProductCategories();
+  const ids = [];
+  const collect = (items) => {
+    items.forEach(item => {
+      if (!item.children || !item.children.length) ids.push(item.id);
+      else collect(item.children);
+    });
+  };
+  const bags = cats.find(c => c.id === 'bags');
+  if (bags) collect(bags.children || []);
+  return ids;
+}
+
+function getAllProductCategoryIds() {
+  const cats = getProductCategories();
+  const ids = [];
+  const collect = (items) => {
+    items.forEach(item => {
+      ids.push(item.id);
+      if (item.children) collect(item.children);
+    });
+  };
+  collect(cats);
+  return ids;
 }
